@@ -1,0 +1,21 @@
+# pre-commit: автоматические проверки перед каждым коммитом
+# Установка хуков: pre-commit install
+# Ручной прогон по всем файлам: pre-commit run --all-files
+exclude: \.ipynb$
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace   # хвостовые пробелы
+      - id: end-of-file-fixer     # пустая строка в конце файла
+      - id: check-yaml            # валидность YAML
+      - id: check-added-large-files  # защита от коммита больших файлов
+      - id: mixed-line-ending     # единые окончания строк (LF)
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.7
+    hooks:
+      - id: ruff                  # линтер (с автоисправлением)
+        args: [--fix]
+      - id: ruff-format           # форматирование кода

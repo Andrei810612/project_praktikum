@@ -31,6 +31,26 @@ source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
+### Установка через Poetry (для разработки)
+
+```bash
+poetry install        # создаёт изолированное окружение из poetry.lock
+poetry run python predict.py --sample
+```
+
+Конфигурация зависимостей и линтера ruff — в `pyproject.toml`.
+
+### Pre-commit хуки
+
+```bash
+pre-commit install              # однократно: хуки в .git/hooks
+pre-commit run --all-files      # ручной прогон по всем файлам
+```
+
+Перед каждым коммитом автоматически запускаются: trailing-whitespace,
+end-of-file-fixer, check-yaml, check-added-large-files, mixed-line-ending,
+ruff (линтер с автоисправлением) и ruff-format.
+
 > Модель обучена на scikit-learn 1.7.2 (Python 3.12). При загрузке `pkl` в другой
 > версии sklearn появится предупреждение `InconsistentVersionWarning` — предсказания
 > при этом корректны (проверено на sklearn 1.9.1), но для строгой воспроизводимости
